@@ -1,0 +1,4 @@
+# Repeat baseline run after multiple load/test cycles (sanitized; no local paths)
+coding_quicksort: tg=11.89 t/s  pp=48.56 t/s  gen=509 tok  prompt=189 tok  wall=46.7s  draft_accept=0.6495 (415/639)
+tool_read_file: tg=25.49 t/s  pp=81.35 t/s  gen=110 tok  prompt=766 tok  wall=13.74s  draft_accept=0.8783 (101/115)
+long_5k_multihop: tg=22.43 t/s  pp=83.04 t/s  gen=188 tok  prompt=3121 tok  wall=45.96s  draft_accept=0.8724 (171/196)

@@ -1,0 +1,23 @@
+# Model weights and engines are not committed
+models/
+llama.cpp/
+*.gguf
+*.zip
+*.exe
+*.dll
+
+# Runtime logs and local benchmark outputs
+srv_muse_glimmer.log
+srv_muse_glimmer.log.err
+data/benchmark_results.json
+data/benchmark_results.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

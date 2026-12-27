@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a startup, VRAM, speed or launcher problem
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please remove any personal paths, usernames, hostnames or tokens from logs before posting."
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      description: CPU / iGPU / RAM / Windows version / AMD driver
+      placeholder: "Ryzen AI 9 H365 + Radeon 880M, 32 GB, Windows 11 24H2, Adrenalin 26.12.1"
+    validations:
+      required: true
+  - type: input
+    id: lloma
+    attributes:
+      label: llama.cpp build
+      placeholder: "b13710 Windows Vulkan x64"
+    validations:
+      required: true
+  - type: dropdown
+    id: vgm
+    attributes:
+      label: VGM / Vulkan memory
+      options:
+        - "24380 MiB (VGM High active)"
+        - "16444 MiB (default / VGM not active)"
+        - "Other / unknown"
+    validations:
+      required: true
+  - type: textarea
+    id: args
+    attributes:
+      label: Launch command / arguments
+      placeholder: "pwsh -File .\\configs\\start-muse-glimmer.ps1 ..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines
+      description: Tail of srv_muse_glimmer.log.err (remove local paths first)
+      render: text

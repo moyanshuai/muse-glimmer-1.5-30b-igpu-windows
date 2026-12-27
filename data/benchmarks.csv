@@ -1,0 +1,21 @@
+group,task,config,engine,reasoning,tg_tps,pp_tps,gen_tokens,prompt_tokens,draft_acceptance,draft_accepted,draft_generated,notes
+main,coding_quicksort,p-min 0.5 + n-max 15 + vision + LoRA,b13710,low,12.29,49.34,509,189,0.6495,415,639,baseline best
+main,tool_read_file,p-min 0.5 + n-max 15 + vision + LoRA,b13710,low,25.65,81.86,110,766,0.8783,101,115,baseline best; 1 valid tool_call
+main,long_5k_multihop,p-min 0.5 + n-max 15 + vision + LoRA,b13710,low,23.42,83.01,188,3121,0.8724,171,196,answer 2550 correct
+thermal_repeat,coding_quicksort,p-min 0.5 + n-max 15 + vision + LoRA,b13710,low,11.89,48.56,509,189,0.6495,415,639,repeat after many load cycles
+thermal_repeat,tool_read_file,p-min 0.5 + n-max 15 + vision + LoRA,b13710,low,25.49,81.35,110,766,0.8783,101,115,repeat after many load cycles
+thermal_repeat,long_5k_multihop,p-min 0.5 + n-max 15 + vision + LoRA,b13710,low,22.43,83.04,188,3121,0.8724,171,196,repeat after many load cycles
+pmin_sweep,coding_long,p-min 0.0 + n-max 15,b13710,low,8.69,,567,189,0.2328,440,1890,old default
+pmin_sweep,coding_long,p-min 0.3 + n-max 15,b13710,low,11.24,,547,189,0.3881,,,content_len 1000+; accepted count not recorded
+pmin_sweep,coding_long,p-min 0.4 + n-max 15,b13710,low,10.87,48.92,512,189,0.4697,411,875,below 0.5
+pmin_sweep,coding_long,p-min 0.45 + n-max 15,b13710,low,10.33,49.56,478,189,0.4821,377,782,below 0.5
+pmin_sweep,coding_long,p-min 0.5 + n-max 15,b13710,low,12.29,,509,189,0.6495,415,639,best
+pmin_sweep,coding_long,p-min 0.55 + n-max 15,b13710,low,10.50,50.11,493,189,0.6139,380,619,below 0.5
+pmin_sweep,coding_long,p-min 0.7 + n-max 15,b13710,low,10.92,,606,189,0.7428,,,drafts too short
+pmin_sweep,coding_long,p-min 0.5 + n-max 8,b13710,low,9.60,,438,189,0.6667,,,not enough parallel drafts
+ab,three_task_suite,b13728 Vulkan,pmin 0.5 + vision + LoRA,b13728,low,9.83,33.77,509,189,0.6495,415,639,coding wall 57.38s; tool 26.16; long 23.28
+ab,three_task_suite,DraftKvQ4,pmin 0.5 + vision + LoRA,b13710,low,9.10,51.45,512,189,0.4545,370,814,coding slower; tool 26.79; long 23.24
+ab,three_task_suite,NoVision,pmin 0.5 + vision,b13710,low,12.34,49.67,509,189,0.6495,415,639,saves 1.55 GiB; tool 25.68; long 22.60
+ab,three_task_suite,NoLora,pmin 0.5 + vision,b13710,low,13.83,51.67,430,189,0.7397,358,484,output shorter/different; tool 26.17; long 16.84 (147 tok)
+ab,three_task_suite,GGML_VK_DISABLE_COOPMAT=1,pmin 0.5 + vision + LoRA,b13710,low,8.59,36.79,500,189,0.5324,394,740,tool 16.85; long 14.65
+ab,coding_long,Threads 10,pmin 0.5 + vision + LoRA,b13710,low,11.97,48.52,509,189,0.6474,415,641,below 8 threads
